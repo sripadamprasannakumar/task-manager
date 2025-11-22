@@ -1,0 +1,21 @@
+version: "3.8"
+
+services:
+  web:
+    build: .
+    container_name: django_app
+    restart: always
+    ports:
+      - "10000:10000"
+    environment:
+      DEBUG: "True"
+    volumes:
+      - .:/app
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    networks:
+      - task_manager_network  # ✅ Attach to network
+
+networks:
+  task_manager_network:
+    driver: bridge
